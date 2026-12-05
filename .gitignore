@@ -1,0 +1,31 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Research data (keep datasets out of Git)
+data/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Generated outputs
+reports/figures/*
+!reports/figures/.gitkeep
