@@ -25,7 +25,12 @@
 
 ## Notes
 
-No modelling results have been generated yet. All methods and split proportions in the experiment plan are provisional until the dataset audit is complete.
+- Confirmed the existing public repository and preserved the submitted abstract.
+- Added a draft experiment plan, dataset citation and handling notes, Python dependencies, and a first dataset-audit script.
+- Updated `.gitignore` so local datasets and generated outputs are not committed.
+- The local VS Code environment and dataset audit have not yet been run.
+- No modelling results have been generated yet. All methods and split proportions in the experiment plan are provisional until the dataset audit is complete.
+- The selected UCI data are a static historical sample; the sequential cohorts will be simulated by random partition, not treated as genuinely chronological applicant cohorts.
 
 ## End-of-day summary
 
