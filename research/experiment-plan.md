@@ -37,7 +37,7 @@ The following split is a **starting design**, subject to a dataset audit:
 - 40% used as the initially labelled training set.
 - The remaining 40% divided into four sequential simulated applicant cohorts.
 
-All splits will be stratified by the default outcome where appropriate. A fixed random seed will be recorded. The evaluation set will never be used for model training, policy selection or calibration.
+All splits will be stratified by the default outcome where appropriate. A fixed random seed will be recorded. The evaluation set will never be used for model training, policy selection or calibration. Because this dataset is a static historical sample rather than a chronological application stream, the sequential cohorts will be created by a documented random partition. Their order represents simulated experiment cycles, not actual time periods.
 
 For each simulation condition:
 
