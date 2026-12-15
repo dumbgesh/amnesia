@@ -34,3 +34,6 @@ data/processed/*
 # Generated reports and figures
 reports/
 outputs/
+
+#agent skills
+AGENTS.md
