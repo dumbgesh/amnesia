@@ -31,4 +31,10 @@
      - `LogisticRegression`: `full` improved (`roc_auc` `0.7147` → `0.7192`, `brier` `0.1471` → `0.1459`, `top20_recall` `0.4740` → `0.4808`), whereas `selective_60` **degraded steadily every cycle** (`brier` `0.1471` → `0.1543`, `top20_recall` `0.4740` → `0.4493`, `3.15` points behind `full`).
      - `RandomForest`: `roc_auc` improved similarly in both (`0.7504` → `0.7603` `full` vs `0.7609` `selective_60`), but `selective_60` stalled on `brier` (`0.1420` vs `0.1390` `full`) and `top20_recall` (`0.4924` vs `0.4999` `full`).
 
-**Next:** Test whether a simple mitigation (e.g., controlled outcome audit—randomly revealing a small share of rejected outcomes) recovers the lost recall and calibration in `LogisticRegression`.
+3. **Controlled outcome audit mitigation (`src/mitigation_audit.py`, seeds `42`–`46`, `10%` initial train, 7 cycles):**
+   - Tested revealing `5%` (`audit_5`, 60 rejected rows/cycle) and `10%` (`audit_10`, 120 rejected rows/cycle) of rejected outcomes alongside the `60%` approved rows.
+   - Averaged across 5 seeds at Cycle 7:
+     - `LogisticRegression`: `selective_60` (`0.4493` recall, `0.1543` Brier) → `audit_5` (`0.4571` recall, `0.1524` Brier) → `audit_10` (`0.4597` recall, `0.1512` Brier) vs `full` (`0.4808` recall, `0.1459` Brier). Auditing 10% of rejected rows recovered roughly a third of the recall and Brier gap.
+     - `RandomForest`: Brier improved slightly (`0.1420` → `0.1414` at `audit_10`, vs `0.1390` `full`), while Top-20% recall stayed around `0.490–0.494` (vs `0.4999` `full`).
+
+**Next:** Write up the full findings/limitations summary in `docs/` and `research/`, and wrap up the project.
