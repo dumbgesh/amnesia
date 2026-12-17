@@ -1,22 +1,16 @@
 # Amnesia — Research Roadmap
 
-**Target completion:** December 20, 2026, 5:00 PM
+**Target completion:** December 20, 2026, 5:00 PM  
+**Status:** Core work completed ahead of schedule on December 17, 2026.
 
-## Dec 16 (Today)
-- Check features (`X1`–`X23`) for target leakage and availability at the simulated decision point.
-- Build a simple preprocessing script applying our `X3`/`X4` and `X6`–`X11` rules.
+## Dec 16 — Done
+- Checked features (`X1`–`X23`) for target leakage and availability at the simulated decision point.
+- Built `src/preprocess.py` applying our `X3`/`X4` and `X6`–`X11` rules (`data/processed/clean_credit_data.csv`).
 
-## Dec 17
-- Train a baseline credit-risk model on the clean data.
-- Set up the selective-feedback simulation (approve/reject rule + retraining only on approved outcomes across cycles).
-
-## Dec 18
-- Run the multi-cycle retraining experiments.
-- Track how high-risk borrower detection and model blind spots change over cycles.
-
-## Dec 19
-- Analyze the experiment results and check limitations/assumptions.
-- Document actual findings in `research/` and `docs/`.
-
-## Dec 20 (by 5:00 PM)
-- Finalize the summary, clean up code/notes, and wrap up the research.
+## Dec 17 — Done
+- Trained Cycle 0 baseline models (`src/baseline.py`).
+- Built and ran the 4-cycle selective-feedback simulation (`src/simulate.py`).
+- Ran subgroup & calibration analysis (`src/subgroup_analysis.py`).
+- Ran 5-seed small-init experiment (`src/small_init_experiment.py`).
+- Tested controlled outcome audit mitigation (`src/mitigation_audit.py`).
+- Documented findings & limitations in `docs/findings.md`, `research/day-03-log.md`, and `learning.md`.
