@@ -211,4 +211,23 @@ When we started with a smaller unbiased base (`10%` = `3,000` rows) and ran `7` 
   - `selective_60`: Top-20% recall **dropped every cycle** (`47.4%` → `44.9%`), Brier error **climbed every cycle** (`0.1471` → `0.1543`).
 - **Random Forest** kept similar ranking (`ROC-AUC ~0.761`), but still lagged behind `full` on Brier (`0.1420` vs `0.1390`) and Top-20% recall (`49.2%` vs `50.0%`).
 
+---
+
+## Module 9: Mitigation — Controlled Outcome Audit (`src/mitigation_audit.py`)
+
+### 9.1 The Idea
+If the model goes blind because it *never* sees outcomes from rejected applicants, what happens if we randomly "audit" (reveal outcomes for) a small fraction—`5%` (`60` people) or `10%` (`120` people)—of the rejected group each cycle?
+
+### 9.2 Programming Concept: `np.random.default_rng(seed)`
+- `rng.choice(rej_idx, size=n_audit, replace=False)` picks `n_audit` unique rows at random from the rejected indices `rej_idx` without picking the same person twice (`replace=False`).
+- Then `np.concatenate([app_idx, audit_idx])` combines the approved rows and the audited rejected rows into the training update for that cycle.
+
+### 9.3 What Happened (5-Seed Average at Cycle 7)
+- In **Logistic Regression**, auditing `5%` and `10%` of rejected rows **partially stopped the drift**:
+  - Top-20% recall improved from `0.4493` (`selective_60`) → `0.4571` (`audit_5`) → `0.4597` (`audit_10`), recovering about one-third of the gap toward `full` (`0.4808`).
+  - Brier error also improved steadily (`0.1543` → `0.1524` → `0.1512`).
+- In **Random Forest**, Brier error improved slightly (`0.1420` → `0.1414`), while recall stayed near `~0.490–0.494`.
+- **Takeaway:** Even a small random audit helps, because it keeps the model from completely losing sight of the rejected region—though unweighted small audits only *reduce* the gap rather than closing it completely.
+
+
 
