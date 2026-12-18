@@ -11,7 +11,7 @@ When a bank gives someone a loan or credit card, there are two outcomes:
 - **`Y = 0` (No Default):** The person pays back on time.
 - **`Y = 1` (Default):** The person fails to pay back.
 
-A **credit-risk model** looks at information about a person (age, credit limit, past bills, past payments) and predicts a **probability of default** $p$ between `0` and `1` (for example, `0.15` means a 15% chance of defaulting).
+A **credit-risk model** looks at information about a person (age, credit limit, past bills, past payments) and predicts a **probability of default** (`p`) between `0` and `1` (for example, `0.15` means a 15% chance of defaulting).
 
 ### 1.2 What Is "Selective Feedback" & Emergence?
 In real life:
@@ -86,17 +86,21 @@ If `Education` is `1, 2, 3, 4`, a math equation might mistakenly think `4` is "f
 `LIMIT_BAL` can be `500,000`, while `AGE` is `25` and `X6` is `2`. Without scaling, huge numbers dominate linear equations.
 
 **Formula:**
-$$z = \frac{x - \mu}{\sigma}$$
-- $x$: the original value
-- $\mu$ (mu): the average (mean) of that column **in the training set**
-- $\sigma$ (sigma): the standard deviation (spread) of that column **in the training set**
+
+$$
+z = \frac{x - \mu}{\sigma}
+$$
+
+- `x`: the original value
+- `μ` (mu): the average (mean) of that column **in the training set**
+- `σ` (sigma): the standard deviation (spread) of that column **in the training set**
 
 After scaling, every numeric column has mean `0` and standard deviation `1`.
 
 ### 3.4 `ColumnTransformer` and `Pipeline` (Programming Concept)
 In Python's `scikit-learn`:
 - **`ColumnTransformer`** applies `StandardScaler` to numeric columns and `OneHotEncoder` to categorical columns in one clean step.
-- **`Pipeline`** chains `[preprocessor -> model]` together. When we call `pipe.fit(X_train, y_train)`, it computes $\mu$ and $\sigma$ **only from `X_train`**, and when we call `pipe.predict_proba(X_eval)`, it automatically reuses that same $\mu$ and $\sigma$ on `X_eval`.
+- **`Pipeline`** chains `[preprocessor -> model]` together. When we call `pipe.fit(X_train, y_train)`, it computes `μ` and `σ` **only from `X_train`**, and when we call `pipe.predict_proba(X_eval)`, it automatically reuses those same `μ` and `σ` values on `X_eval`.
 
 ---
 
@@ -104,13 +108,22 @@ In Python's `scikit-learn`:
 
 ### 4.1 Logistic Regression (Linear + Sigmoid)
 1. First, it computes a weighted sum (like a score):
-   $$s = w_1 x_1 + w_2 x_2 + \dots + w_k x_k + b$$
-   Each $w_i$ is a weight the model learns (positive weight = pushes risk up; negative weight = pushes risk down).
-2. Next, it squashes $s$ (which could be `-100` or `+100`) into a probability between `0` and `1` using the **Sigmoid function**:
-   $$p = \frac{1}{1 + e^{-s}}$$
-   - If $s = 0$, $p = 0.5$.
-   - If $s$ is very positive, $p \to 1$.
-   - If $s$ is very negative, $p \to 0$.
+
+$$
+s = w_1 x_1 + w_2 x_2 + \dots + w_k x_k + b
+$$
+
+Each `wᵢ` is a weight the model learns (positive weight = pushes risk up; negative weight = pushes risk down).
+
+2. Next, it squashes `s` (which could be `-100` or `+100`) into a probability between `0` and `1` using the **Sigmoid function**:
+
+$$
+p = \frac{1}{1 + e^{-s}}
+$$
+
+- If `s = 0`, `p = 0.5`.
+- If `s` is very positive, `p → 1`.
+- If `s` is very negative, `p → 0`.
 
 ### 4.2 Random Forest (Many Decision Trees Voting)
 - A **Decision Tree** asks a sequence of yes/no questions (like *"Is `X6 >= 2`? If yes, is `LIMIT_BAL < 50,000`?"*) until it reaches a prediction.
@@ -123,20 +136,27 @@ In Python's `scikit-learn`:
 
 ### 5.1 ROC-AUC (Ranking Ability)
 - Imagine picking **1 random defaulter** and **1 random non-defaulter**.
-- **ROC-AUC** is the probability that the model gave the defaulter a higher risk score $p$ than the non-defaulter.
+- **ROC-AUC** is the probability that the model gave the defaulter a higher risk score `p` than the non-defaulter.
 - `0.50` = random guessing (coin flip). `1.00` = perfect ranking.
 
 ### 5.2 Brier Score (Probability Accuracy)
 **Formula:**
-$$\text{Brier} = \frac{1}{N} \sum_{i=1}^{N} (p_i - y_i)^2$$
-- $p_i$ is the predicted probability (e.g., `0.8`), $y_i$ is the true outcome (`1` or `0`).
+
+$$
+\text{Brier} = \frac{1}{N} \sum_{i=1}^{N} (p_i - y_i)^2
+$$
+
+- `pᵢ` is the predicted probability (e.g., `0.8`), `yᵢ` is the true outcome (`1` or `0`).
 - It measures the average squared error of the probabilities. **Lower is better** (`0.00` is perfect).
 
 ### 5.3 Top-20% Risk Recall (Catching High-Risk Borrowers)
-Since `~22%` of the dataset defaults, we sort all `6,000` evaluation people from highest predicted risk $p$ to lowest, and take the **top 20%** (`1,200` people).
+Since `~22%` of the dataset defaults, we sort all `6,000` evaluation people from highest predicted risk `p` to lowest, and take the **top 20%** (`1,200` people).
 
 **Formula:**
-$$\text{Top-20\% Recall} = \frac{\text{actual defaulters inside the top 20\%}}{\text{all actual defaulters in the evaluation set}}$$
+
+$$
+\text{Top-20 Recall} = \frac{\text{actual defaulters inside the top 20 percent}}{\text{all actual defaulters in the evaluation set}}
+$$
 
 ### 5.4 Our Actual Cycle 0 Baseline Results (`src/baseline.py`)
 | Model | ROC-AUC | Brier Score | Top-20% Recall |
@@ -193,9 +213,13 @@ By comparing **Selective Feedback** vs **Full Outcome** at each cycle, we can se
 A model is **well-calibrated** if, among people it gives a `30%` default probability to, about `30%` actually default.
 To measure **ECE** (`src/subgroup_analysis.py`):
 1. Split predictions into `10` probability buckets (`0.0–0.1`, `0.1–0.2`, ..., `0.9–1.0`).
-2. In each bucket $b$, compare the average predicted probability $\bar{p}_b$ with the actual default rate $\bar{y}_b$:
-   $$\text{ECE} = \sum_{b=1}^{10} \frac{n_b}{N} |\bar{p}_b - \bar{y}_b|$$
-   - $n_b$ is how many people fell in bucket $b$, $N$ is total people (`6,000`). **Lower ECE = better probability calibration.**
+2. In each bucket `b`, compare the average predicted probability `p̄_b` with the actual default rate `ȳ_b`:
+
+$$
+\text{ECE} = \sum_{b=1}^{10} \frac{n_b}{N} |\bar{p}_b - \bar{y}_b|
+$$
+
+- `n_b` is how many people fell in bucket `b`, `N` is total people (`6,000`). **Lower ECE = better probability calibration.**
 
 ### 8.2 What Subgroup Analysis Showed (`src/subgroup_analysis.py`)
 We grouped borrowers by **credit limit (`X1`)** (`low_limit <= 50k`, `mid_limit`, `high_limit > 200k`) and **age (`X5`)**:
