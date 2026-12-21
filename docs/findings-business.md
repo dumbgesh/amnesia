@@ -13,9 +13,10 @@ To test this safely, we ran a computer simulation using 30,000 real credit-card 
 
 ## 4 Key Findings
 
-### 1. Overall scores can look "fine" even while blind spots are forming
-- When the AI started with a large, balanced set of past data (12,000 records), its headline scorecard barely moved over 4 update cycles—even though it missed seeing ~1,800 defaults in the rejected group.
-- **Why this matters for a business:** A bank checking only its top-line accuracy report might think nothing is wrong, while the model is quietly losing sight of certain customers.
+### 1. The bank's dashboard can look "better" even as blind spots grow
+- When the AI only checks its own **approved** customers, its scores actually look like they are improving (rising from `51.8%` to `55.6%` ranking score, with lower error).
+- Meanwhile, across **all** applicants, its ability to catch the riskiest 20% of defaulters is quietly dropping (`47.4%` down to `44.9%`).
+- **Why this matters for a business:** A bank looking only at its approved-loan dashboard sees a green light, while hidden risk is building up outside its view.
 
 ### 2. Riskier customer groups slowly disappear from the AI's view
 - Because people with **lower credit limits** looked riskier, the AI rejected more of them.
@@ -28,10 +29,13 @@ To test this safely, we ran a computer simulation using 30,000 real credit-card 
   - Its risk-score accuracy also steadily worsened.
 - A more complex model (**Random Forest**) held up better on ranking, but still lagged behind a model that saw all outcomes.
 
-### 4. Auditing a small sample of rejected applicants helps
-- Instead of rejecting 100% of risky applicants blindly, we tested **randomly checking ("auditing") 5% or 10% of the rejected group** so the AI still sees some outcomes from that side.
-- Auditing **10%** of rejected applications recovered roughly **one-third of the lost performance** in the simpler model—and nudged risk-score accuracy in the right direction for both models.
-- It did not fix the problem completely on its own, which suggests a bank may need either a slightly larger audit or smarter re-weighting of audited cases.
+### 4. Auditing a small sample—and weighting it properly—fixes most of the drift
+- Instead of rejecting 100% of risky applicants blindly, we tested **randomly checking ("auditing") 10% of the rejected group** so the AI still sees some outcomes from that side.
+- Just adding those audited cases equally recovered about **one-third** of the lost performance in the simpler model.
+- When we **weighted** each audited case properly (Inverse Probability Weighting, so each 1-in-10 audit counts for the 10 similar people it represents), the simpler model recovered almost **90% of the lost performance** (`47.8%` recall, nearly matching the `48.1%` full-data benchmark).
+
+### 5. A simple early-warning alarm catches the blind spot early
+- Tracking how much customer groups shrink plus how much risk scores drift gave an **early-warning score that jumped ~8–10× higher** under selective feedback, flagging the problem even when headline accuracy looked flat.
 
 ---
 
