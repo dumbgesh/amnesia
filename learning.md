@@ -253,5 +253,32 @@ If the model goes blind because it *never* sees outcomes from rejected applicant
 - In **Random Forest**, Brier error improved slightly (`0.1420` → `0.1414`), while recall stayed near `~0.490–0.494`.
 - **Takeaway:** Even a small random audit helps, because it keeps the model from completely losing sight of the rejected region—though unweighted small audits only *reduce* the gap rather than closing it completely.
 
+---
+
+## Module 10: The Observed-Only Illusion, Early Warning, & IPW (`src/paper_experiments.py`)
+
+### 10.1 Why the Bank's Dashboard Can Lie (Observed vs. Full Population)
+In real life, a bank can only grade its model on **approved** customers (`obs_auc`, `obs_brier`).
+In our 5-seed run for Logistic Regression under `selective_60`:
+- On the **observed 60%**, `obs_auc` *rose* (`0.5180` → `0.5559`) and `obs_brier` *improved* (`0.1157` → `0.1135`).
+- On the **full 100% population**, `full_brier` *worsened* (`0.1471` → `0.1543`) and `full_recall20` *dropped* (`0.4740` → `0.4493`).
+That gap is the core "algorithmic blinding" effect: the model looks fine on what it can see while losing sight of the wider population.
+
+### 10.2 Early-Warning Score (`warning_score`)
+We combined two simple signals into one warning index:
+
+$$
+\text{warning\_score} = \text{rep\_shift} + \max(0,\; \text{ECE}_t - \text{ECE}_0)
+$$
+
+- `rep_shift` is the largest change in credit-limit group share (`low_limit`, `mid_limit`, `high_limit`) in the training pool compared to Cycle 0.
+- Under `full`, `warning_score` stayed near `0.01`. Under `selective_60`, it jumped to `0.1082` (LR) and `0.0831` (RF).
+
+### 10.3 Inverse Probability Weighting (IPW)
+When we audit `10%` (`p = 0.10`) of rejected applicants, each audited person represents `1 / 0.10 = 10` similar rejected people.
+- **Weight formula:** `w = 1 / p_obs` (so approved people get weight `1`, audited rejected people get weight `10`).
+- Passing `clf__sample_weight` to Logistic Regression recovered `full_recall20` all the way to `0.4779` (near `full`'s `0.4808`) and `full_brier` to `0.1465`—far better than unweighted `audit_10` (`0.4597`).
+
+
 
 
