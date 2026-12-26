@@ -1,29 +1,29 @@
 # Dataset audit
 
-**Status:** Initial audit complete.
+**Status:** Done.
 
-## Summary
+## Quick numbers
 
 - **Rows:** 30,000
 - **Features:** 23 (`X1`–`X23`, all `int64`)
-- **Target:** `Y` (`0` = no default: 23,364; `1` = default: 6,636)
+- **Target:** `Y` (`0` = paid on time: 23,364; `1` = default: 6,636)
 - **Missing values:** 0
-- **Duplicate rows:** 35 (currently retained)
+- **Duplicate rows:** 35 (kept as-is for now)
 
-## Undocumented codes & handling decisions
+## Weird / undocumented codes & what we did
 
-- **`X3` (Education):** Documented codes are `1` (graduate school), `2` (university), `3` (high school), `4` (others). Also found `0` (14), `5` (280), `6` (51).
-  - *Decision:* Map `0, 5, 6` into `4` (others) during preprocessing so we keep all rows and avoid tiny noisy categories.
-- **`X4` (Marriage):** Documented codes are `1` (married), `2` (single), `3` (others). Also found `0` (54).
-  - *Decision:* Map `0` into `3` (others) during preprocessing.
-- **`X6`–`X11` (Repayment status):** Documented codes are `-1` (pay duly) and `1`–`9` (months of delay). Also found `-2` (no consumption, ~9%–16% per month) and `0` (revolving credit, ~49%–56% per month).
-  - *Decision:* Keep `-2` and `0` as valid status values.
+- **`X3` (Education):** The official UCI list only mentions `1` (grad school), `2` (university), `3` (high school), and `4` (others). In the data we also saw `0` (14 rows), `5` (280 rows), and `6` (51 rows).
+  - *What we decided:* Group `0, 5, 6` into `4` (others) during cleaning so we don't drop rows or end up with tiny noisy categories.
+- **`X4` (Marriage):** Official codes are `1` (married), `2` (single), `3` (others). We also saw `0` (54 rows).
+  - *What we decided:* Group `0` into `3` (others).
+- **`X6`–`X11` (Past repayment status):** The original UCI table only lists `-1` (paid on time) and `1`–`9` (months late). Most rows actually have `-2` (~9%–16% per month) or `0` (~49%–56% per month). Follow-up notes explain `-2` as "no card use" and `0` as "revolving credit / minimum paid".
+  - *What we decided:* Keep `-2` and `0` as valid values.
 
-## Leakage & decision-point check
+## Leakage & proxy check
 
-- All 23 features (`X1`–`X23`) are recorded before the October 2005 default target (`Y`), so there is no direct target leakage.
-- `X1` (`LIMIT_BAL`) and `X6`–`X23` (6 months of billing/payment history) come from existing credit-card accounts rather than fresh loan applications. We keep all 23 features and treat them as the applicant's available credit-history snapshot at the simulated decision point.
+- All 23 features (`X1`–`X23`) happen before the October 2005 default target (`Y`), so nothing leaks from the future.
+- `X1` (credit limit) and `X6`–`X23` (6 months of bills and payments) come from existing credit-card accounts rather than fresh loan applications. We keep all 23 features and treat them as the applicant's credit snapshot when the decision is made.
 
-## Important interpretation note
+## Note on the dataset
 
-The UCI Default of Credit Card Clients data describes existing credit-card clients in Taiwan and their next-month default outcome. It does not identify actual loan applications that were rejected by a lender. The research uses it as a proxy to simulate selective outcome observation. Do not describe the dataset as a real rejected-applicant sample.
+This dataset tracks existing credit-card clients in Taiwan, not real people rejected for a loan. We use it as a stand-in to test what happens when outcomes are only seen for approved applicants.
