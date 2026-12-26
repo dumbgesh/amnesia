@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Amnesia — QuantFusion 2027 A1 Poster</title>
+<style>
+  @page {
+    size: 594mm 841mm;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 594mm;
+    height: 841mm;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111827;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  .page {
+    width: 594mm;
+    height: 841mm;
+    border: 10mm solid #f3d6d6;
+    padding: 13mm 15mm 11mm 15mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Header */
+  .header {
+    border-bottom: 1.5pt solid #111827;
+    padding-bottom: 4.5mm;
+  }
+  .title {
+    font-size: 40pt;
+    font-weight: bold;
+    line-height: 1.12;
+    letter-spacing: -0.2pt;
+    text-transform: uppercase;
+    color: #111827;
+  }
+  .subtitle {
+    font-size: 24pt;
+    margin-top: 2.5mm;
+    color: #4b5563;
+  }
+
+  /* 3-column text bands */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 10mm;
+    align-items: stretch;
+  }
+  .card {
+    background: #fafafa;
+    border-top: 3pt solid #b91c1c;
+    padding: 4.5mm 5mm;
+    border-radius: 2mm;
+  }
+  .band-divider {
+    border-top: 2pt solid #e5b4b4;
+    padding-top: 5mm;
+  }
+
+  h2 {
+    font-size: 28pt;
+    font-weight: bold;
+    margin-bottom: 4mm;
+    text-transform: uppercase;
+    color: #991b1b;
+    letter-spacing: 0.2pt;
+  }
+  p, li {
+    font-size: 24pt;
+    line-height: 1.3;
+    font-weight: normal;
+  }
+  p + p {
+    margin-top: 4mm;
+  }
+  ul {
+    padding-left: 7mm;
+  }
+  li + li {
+    margin-top: 3.5mm;
+  }
+
+  /* Middle 40% Visuals Band */
+  .visuals-band {
+    display: flex;
+    flex-direction: column;
+    gap: 5mm;
+  }
+  .vis-row-1 {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: 10mm;
+  }
+  .vis-row-2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 10mm;
+  }
+  .fig-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .fig-box {
+    border: 1pt solid #9ca3af;
+    border-radius: 2mm;
+    background: #ffffff;
+    height: 132mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5mm;
+  }
+  .fig-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .caption {
+    font-size: 18pt;
+    line-height: 1.25;
+    margin-top: 2mm;
+    color: #374151;
+  }
+
+  /* References & Link */
+  .project-link {
+    font-size: 24pt;
+    font-style: italic;
+    margin-top: 4.5mm;
+    color: #111827;
+  }
+  .refs {
+    font-size: 18pt;
+    line-height: 1.25;
+    margin-top: 4mm;
+    color: #4b5563;
+  }
+
+  /* Footer */
+  .footer {
+    border-top: 2pt solid #e5b4b4;
+    padding-top: 4mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 38mm;
+  }
+  .footer-left {
+    font-size: 24pt;
+    line-height: 1.3;
+  }
+  .footer-mid {
+    font-size: 24pt;
+    text-align: center;
+    font-weight: bold;
+    color: #374151;
+  }
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 8mm;
+  }
+  .logo-img {
+    height: 29mm;
+    width: auto;
+    object-fit: contain;
+  }
+  .qr-img {
+    height: 33mm;
+    width: 33mm;
+    object-fit: contain;
+    border: 1pt solid #d1d5db;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="title">Algorithmic Blinding: Selective Feedback in AI Credit Decisions</div>
+    <div class="subtitle">Project Amnesia — Why Approved-Only Retraining Hides High-Risk Borrowers</div>
+  </div>
+
+  <!-- TOP 30%: ABSTRACT, BACKGROUND, METHOD -->
+  <div class="grid-3">
+    <div class="card">
+      <h2>Abstract</h2>
+      <p>When a bank uses AI to approve loans, it only finds out who pays back among the people it said <b>yes</b> to—never the ones it turned away.</p>
+      <p>We ran 7 update cycles on 30,000 credit records as a stand-in. Even when the AI's own dashboard looked <b>better</b>, it quietly got worse at spotting risky borrowers—and we show a simple way to catch and fix it.</p>
+    </div>
+    <div class="card">
+      <h2>Why It Matters</h2>
+      <p>If someone is rejected, the bank never knows whether they would have paid on time. Retraining the AI only on past approvals slowly pushes riskier groups out of its memory.</p>
+      <p>Since banks mostly check scores on approved loans, a real <b>blind spot</b> can build up behind green numbers.</p>
+    </div>
+    <div class="card">
+      <h2>How We Tested It</h2>
+      <ul>
+        <li><b>Data:</b> 30,000 UCI credit clients (23 features, 22.1% default rate) used as a stand-in.</li>
+        <li><b>Split (5 Seeds):</b> 6,000 locked test rows, 3,000 starting train rows, 7 cycles x 3,000.</li>
+        <li><b>Rules:</b> Full data vs. 60% safest approvals, plus 5%/10% audits and 10x weighted audits (IPW).</li>
+        <li><b>Models:</b> Logistic Regression (LR) &amp; Random Forest (RF).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MIDDLE 40%: 5 GRAPHICS -->
+  <div class="visuals-band band-divider">
+    <div class="vis-row-1">
+      <div class="fig-card">
+        <div class="fig-box"><img src="../figures/fig1_feedback_loop.png" alt="Selective Feedback Loop"></div>
+        <div class="caption">Image 01 : Only approved applicants teach the model; rejected outcomes stay hidden.</div>
+      </div>
+      <div class="fig-card">
+        <div class="fig-box"><img src="../figures/fig2_illusion_of_stability.png" alt="Illusion of Stability"></div>
+        <div class="caption">Image 02 : The dashboard illusion (LR, 5-seed mean)—approved-only AUC rises (0.518 to 0.556) while true population recall drops (0.474 to 0.449).</div>
+      </div>
+    </div>
+    <div class="vis-row-2">
+      <div class="fig-card">
+        <div class="fig-box"><img src="../figures/fig3_subgroup_shift.png" alt="Subgroup Shift"></div>
+        <div class="caption">Image 03 : Low-limit borrowers (&lt;=50k) shrink from 25.8% to 20.4% (LR) of training data.</div>
+      </div>
+      <div class="fig-card">
+        <div class="fig-box"><img src="../figures/fig4_early_warning.png" alt="Early Warning Index"></div>
+        <div class="caption">Image 04 : Early-warning score (group shift + calibration drift) jumps ~10x under selective feedback.</div>
+      </div>
+      <div class="fig-card">
+        <div class="fig-box"><img src="../figures/fig5_mitigation_comparison.png" alt="Mitigation Comparison"></div>
+        <div class="caption">Image 05 : Cycle 7 recall (LR)—10% unweighted audit recovers ~1/3; 10x IPW restores recall to 0.478.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM 30%: FINDINGS, MITIGATION, CONCLUSION -->
+  <div class="grid-3 band-divider">
+    <div class="card">
+      <h2>Key Findings</h2>
+      <ul>
+        <li><b>False Confidence (LR):</b> Approved-only AUC went up (+0.038), while full Top-20% recall fell (-2.5 pts) and error rose (0.147 to 0.154).</li>
+        <li><b>Missing Groups:</b> Low-limit clients shrank in the training pool, making risk scores less accurate.</li>
+        <li><b>LR vs. RF:</b> RF stayed steadier on ranking, though it still trailed full data on recall and error.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>How to Spot &amp; Fix It</h2>
+      <ul>
+        <li><b>Early Alarm:</b> Watching group shrinkage plus score drift jumped ~10x before overall AUC moved.</li>
+        <li><b>Weighted Audits (IPW):</b> Checking 10% of rejections and weighting them 10x brought LR recall back to <b>0.478</b> (near 0.481 full data).</li>
+        <li><b>Limit:</b> Built on credit-card clients as a proxy, not real rejected bank loans.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Conclusion &amp; Links</h2>
+      <p>Don't trust approved-only dashboards on their own. Watch which groups vanish from training data, and use small weighted audits so the AI doesn't forget.</p>
+      <div class="project-link">project hyperlink :<br>https://github.com/dumbgesh/amnesia</div>
+      <div class="refs">
+        <b>Ref:</b> Yeh, I.-C., &amp; Lien, C.-H. (2009). Default of Credit Card Clients, UCI ML Repository (DOI: 10.24432/C55S3H).
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      <b>DURGESH MISHRA</b><br>
+      AMNESIA RESEARCH PROJECT
+    </div>
+    <div class="footer-mid">
+      B.SC DATA SCIENCE SEM 4
+    </div>
+    <div class="footer-right">
+      <img class="logo-img" src="sdbi_logo_clean.jpg" alt="SDBI Logo">
+      <img class="qr-img" src="qr_github.png" alt="GitHub QR">
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
